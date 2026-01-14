@@ -1,0 +1,24 @@
+{%extends 'base.html'%}
+{%block texteRecherche%}<p>Voici les resultats de votre recherche</p>{%endblock%}
+{%block content%}
+	<form action="{{url_for('homePage') }}" method="post">
+			<input name='iActuel' type='hidden' value='0'/>
+			<button name='retour'>retour a la page d'accueil</button>
+	</form>
+	<div class='containerBulle'>
+	{%if resultats|length!=0%}
+		{%for info in resultats%}
+		<form action="{{ url_for('resultatUnique') }}" method='post'>
+			<div class='bulle'>
+				<button value='{{info[1]}}' name='numSet'>
+					<img src='{{info[2]}}' alt='image non trouvé'/>
+					<p>{{info[0]}}</p>
+				</button>
+			</div>
+		</form>
+		{%endfor%}
+	{%else%}
+		<p>Aucun resultat trouvé pour votre recherche</p>
+	</div>
+	{%endif%}
+{%endblock%}

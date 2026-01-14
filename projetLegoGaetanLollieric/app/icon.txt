@@ -1,0 +1,3 @@
+https://fontawesome.com/search?o=r&m=free
+
+<script src="https://kit.fontawesome.com/db5a202c4a.js" crossorigin="anonymous"></script>

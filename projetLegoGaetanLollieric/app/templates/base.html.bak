@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>LEGO</title>
+		<meta charset="utf-8">
+		<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+		<script src="https://kit.fontawesome.com/db5a202c4a.js" crossorigin="anonymous"></script>
+	</head>
+	<body>
+		<header>
+			<nav>
+				<ul>
+					<li>
+						<form action="{{url_for('homePage') }}" method="post">
+							<input name='iActuel' type='hidden' value='0'/>
+							<button class='btn' name='retour'><i class="fa-solid fa-house"></i></button>
+						</form>
+					</li>
+					<li>
+						<form href="{{ url_for('favoris')}}" method='post'>
+							<button class='btn' name='validerRetirerFavoris' value="regarder">Voir les favoris</button>
+						</form>
+					</li>
+					<li>
+						<h1>LEGO</h1>
+					</li>
+				</ul>
+			</nav>
+		</header>
+		<p>{%block texteRecherche%}{%endblock%}</p>
+
+		<div class='recherche'>
+			<form action="{{ url_for('resultatUnique') }}" method="post"> <!--formulaire pour la recherche avec le numéro du set-->
+				<input type="text" placeholder="numéro de set" name="numSet" id="numSet" required="required"/>
+				<button class='btn' id='confirmer'><i class="fa-solid fa-magnifying-glass"></i></button>
+			</form>
+		</div>
+		
+		<div class='recherche'>
+			<form action="{{ url_for('resultatsMultiples') }}"  method="post"> <!--formulaire pour la recherche avec filtre-->
+				<label>Filtre</label>
+				<input name="element" required="required" placeholder="ex: Technic, 2006..."/>
+				
+				<label>Thème</label>
+				<input type="radio" value="theme_name" name="filtre" required="required" />
+				
+				<label>Année</label>
+				<input type="radio" value="year_released" name="filtre" required="required" />
+				
+				<label>Nombres de pièces</label>
+				<input type="radio" value="number_of_parts" name="filtre" required="required" />
+				
+				<button class='btn' id='confirmer'><i class="fa-solid fa-magnifying-glass"></i></button>
+			</form>
+		</div>
+		
+		{%block content%}{%endblock%}
+		<script src="{{ url_for('static', filename='homePageJavascript.js') }}"></script>
+	</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>LEGO</title>
+		<meta charset="utf-8">
+		<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+		<script src="https://kit.fontawesome.com/db5a202c4a.js" crossorigin="anonymous"></script>
+	</head>
+	<body>
+		<header>
+			<nav>
+				<ul>
+					<li>
+						<form action="{{url_for('homePage') }}" method="post">
+							<input name='iActuel' type='hidden' value='0'/>
+							<button class='btn' name='retour'><i class="fa-solid fa-house"></i></button>
+						</form>
+					</li>
+					<li>
+						<form action="{{ url_for('favoris')}}" method='post'>
+							<button class='btn' name='validerRetirerFavoris' value="regarder">Voir les favoris</button>
+						</form>
+					</li>
+					<li>
+						<h1>LEGO</h1>
+					</li>
+				</ul>
+			</nav>
+		</header>
+		<input type="text" placeholder='Numéro du set' name='numSet'/>
+		<input type="text" placeholder='Nom' name='nom'/>
+		<input type="text" placeholder='Année de réalisation' name='annee'/>
+		<input type="text" placeholder='Nombre de Pièce' name='nbPiece'/>
+		<input type="text" placeholder="Lien d'une image" name='image'/>
+		<input type="text" placeholder="Thème" name='theme'/>
+		<input type="text" placeholder="Favoris" name='favoris'/>
+	</body>
+</html>
+	

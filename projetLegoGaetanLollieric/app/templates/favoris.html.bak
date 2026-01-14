@@ -1,0 +1,22 @@
+{%extends 'base.html'%}
+{%block texteRecherche%}<p>Bienvenue</p>{%endblock%}
+{%block content%}			
+	<form action="{{url_for('homePage') }}" method="post">
+		<input name='iActuel' type='hidden' value='0'/>
+		<button name='retour'>retour a la page d'accueil</button>
+	</form>	
+	<div class='containerBulle'>
+	{%if favoris|length!=0%}
+		{%for info in favoris%}
+		<div class='bulle'>
+			<form action="{{ url_for('resultatUnique') }}" method='post'>
+				<button value='{{info[1]}}' name='numSet'><img src='{{info[2]}}' alt='image non trouvé'/></button>
+			</form>
+			<p>{{info[0]}}</p>
+		</div>
+		{%endfor%}
+	{%else%}
+		<p>Il semblerait que vous n'ayez pas de favoris</p>
+	{%endif%}
+	</div>
+{%endblock%}

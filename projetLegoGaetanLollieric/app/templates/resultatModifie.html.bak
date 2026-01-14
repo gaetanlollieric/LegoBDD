@@ -1,0 +1,20 @@
+{%extends 'base.html'%}
+{%block texteRecherche%}<p>Bienvenue</p>{%endblock%}
+{%block content%}	
+	<form action="{{url_for('homePage') }}" method="post">
+		<input name='iActuel' type='hidden' value='0'/>
+		<button name='retour'>retour a la page d'accueil</button>
+	</form>
+	<div class='resultatModifie'>
+		{%for info in resultatModifie%}
+		<p>{{info[0]}}</p>
+		<ul>
+			<li>son numéro de set: {{info[1]}}</li>
+			<li>année de creation: {{info[3]}}</li>
+			<li>nombre de pièces: {{info[4]}}</li>
+			<li>thème: {{info[2]}}</li>
+		</ul>
+		<img src='{{info[5]}}'/>
+		{%endfor%}
+	</div>
+{%endblock%}

@@ -1,0 +1,58 @@
+{%extends 'base.html'%}
+{%block texteRecherche%}<p>Voici le resultat de votre recherche</p>{%endblock%}
+{%block content%}		
+	<form action="{{url_for('homePage') }}" method="post">
+		<input name='iActuel' type='hidden' value='0'/>
+		<button name='retour'>retour a la page d'accueil</button>
+	</form>
+	
+	
+	<div class='resultatUnique'>
+	{%for info in resultat%}
+		<p>{{info[0]}}</p>
+		<ul>
+			<li>son numéro de set: {{info[1]}}</li>
+			<li>année de creation: {{info[3]}}</li>
+			<li>nombre de pièces: {{info[4]}}</li>
+			<li>thème: {{info[2]}}</li>
+		</ul>
+		<img src='{{info[5]}}'/>
+	</div>
+	
+
+	{%if info[7]=='True'%}
+	<form action="{{ url_for('favoris')}}" method='post'>
+		<input name="numSetFav" type="hidden" value="{{info[1]}}" />
+		<button class='btn' name='validerRetirerFavoris' value="False">Retirer des favoris</button>
+	</form>
+	{%else%}
+	<form action="{{ url_for('favoris')}}" method='post'>
+		<input name="numSetFav" type="hidden" value="{{info[1]}}" />
+		<button class='btn' name='validerRetirerFavoris' value="True">Ajouter au favoris</button>
+	</form>
+	{%endif%}
+
+	<div id='changement'>
+		<form action="{{ url_for('resultatModifie') }}" method="post">
+			<input type="text" placeholder='proposer un changement' name='newValue'/>
+			<table>
+				<tr>
+					<th>thème</th>
+					<th>année</th>
+					<th>nombres de pièces</th>
+					<th>image</th>
+				</tr>
+				<tr>
+					<th><input type="radio" value="theme_name" name="column"/></th>
+					<th><input type="radio" value="year_released" name="column"/></th>
+					<th><input type="radio" value="number_of_parts" name="column"/></th>
+					<th><input type="radio" value="image_url" name="column"/></th>
+				</tr>
+			</table>
+			<input name="id" type="hidden" value="{{info[6]}}" />
+			<input name="numSetModifie" type="hidden" value="{{info[1]}}" />
+			<button class='btn'name='valider'>Valider</button>
+		</form>
+	{%endfor%}
+	</div>
+{%endblock%}

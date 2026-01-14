@@ -1,0 +1,62 @@
+{%extends 'base.html'%}
+{%block texteRecherche%}<p>Bienvenue</p>{%endblock%}
+{%block content%}	
+	<!--bouton voir pls et moins-->
+	<div class='boutonPM'>
+		{%if i!=0%}
+		<form action="{{url_for('homePage') }}" method="post">
+			<input type='hidden' name='voirMoins' value='True'/>
+			<input type='hidden' name='iActuel' value='{{i -100}}'/>
+			<button class='btn'>Voir Moins</button>
+		</form>
+		{%endif%}
+		{%if i==0%}
+		<p>0 à {{i+100}}</p>
+		{%else%}
+		<p>{{i}} à {{i+100}}</p>
+		{%endif%}
+		<form action="{{url_for('homePage') }}" method="post">
+			<input type='hidden' name='voirPlus' value='True'/>
+			<input type='hidden' name='iActuel' value='{{i+100}}'/>
+			<button class='btn'>Voir Plus</button>
+		</form>
+	</div>
+	
+	
+	<div class='containerBulle'>
+		{%for info in resultatHomePage%}
+		
+			<div class='bulle'>
+				<button value='{{info[1]}}' name='numSet'>
+					<form action="{{ url_for('resultatUnique') }}" method='post'>
+						<img src='{{info[2]}}' alt='image non trouvé'/>
+						<p>{{info[0]}}</p>
+					</form>
+				</button>
+			</div>
+			
+		
+		{%endfor%}
+	</div>
+		
+	<!--bouton voir pls et moins-->
+	<div class='boutonPM'>
+		{%if i!=0%}
+		<form action="{{url_for('homePage') }}" method="post">
+			<input type='hidden' name='voirMoins' value='True'/>
+			<input type='hidden' name='iActuel' value='{{i -100}}'/>
+			<button>Voir Moins</button>
+		</form>
+		{%endif%}
+		{%if i==0%}
+		<p>0 à {{i+100}}</p>
+		{%else%}
+		<p>{{i}} à {{i+100}}</p>
+		{%endif%}
+		<form action="{{url_for('homePage') }}" method="post">
+			<input type='hidden' name='voirPlus' value='True'/>
+			<input type='hidden' name='iActuel' value='{{i+100}}'/>
+			<button>Voir Plus</button>
+		</form>
+	</div>
+{%endblock%}

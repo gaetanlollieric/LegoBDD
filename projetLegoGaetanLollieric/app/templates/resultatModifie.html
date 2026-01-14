@@ -1,0 +1,18 @@
+{%extends 'base.html'%}
+{%block content%}
+	<p class='msg'>Votre modification a bien été effectuée.</p>
+	<div id='resultatUnique'>
+	{%for info in resultatModifie%}
+		<div id='infoSet'>
+			<p>{{info[0]}}</p>
+			<ul>
+				<li>son numéro de set: {{info[1]}}</li>
+				<li>année de creation: {{info[3]}}</li>
+				<li>nombre de pièces: {{info[4]}}</li>
+				<li>thème: {{info[2]}}</li>
+			</ul>
+		</div>
+		<img id='imgUnique' src='{{info[5]}}'/>
+	{%endfor%}
+	</div>
+{%endblock%}
